@@ -1,8 +1,13 @@
+import CatalogPage from "../components/CatalogPage";
 
 const Movies = () => {
   return (
-    <div>Movies</div>
-  )
-}
+    <CatalogPage
+      type="movie"
+      title="Movies"
+      subtitle="From new releases to timeless classics."
+    />
+  );
+};
 
-export default Movies
+export default Movies;

@@ -1,75 +1,104 @@
-import { Link } from "react-router";
-import { useTheme } from "../../hooks/useTheme";
+import { useState } from "react";
+import { NavLink, useNavigate } from "react-router";
+import { useThemeStore } from "../../store/themeStore";
+import Logo from "./Logo";
+import { navLinks } from "./navLinks";
 
 const Header = () => {
-  const { theme, toggleTheme } = useTheme();
+  const theme = useThemeStore((state) => state.theme);
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const openSearch = () => {
+    setMenuOpen(false);
+    navigate("/discover", { state: { focusSearch: true } });
+  };
+
+  const linkClass = ({ isActive }) =>
+    `block border-b-2 py-2 text-sm font-medium transition-all hover:text-gold ${
+      isActive ? "border-gold text-gold" : "border-transparent text-muted"
+    }`;
+
   return (
-    <header className="border-b border-amber-400/20 bg-white text-zinc-950 transition-colors dark:bg-zinc-950 dark:text-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-4 sm:px-8">
-        <Link
-          to="/"
-          className="group inline-flex items-center gap-3 text-xl font-bold tracking-tight sm:text-2xl"
-        >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-amber-400 text-zinc-950 shadow-lg shadow-amber-400/10 transition-transform group-hover:scale-105">
+    <header className="sticky top-0 z-40 border-b border-line bg-page/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
+        <Logo />
+
+        <nav aria-label="Main navigation" className="hidden md:block">
+          <ul className="flex gap-8">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink to={link.to} className={linkClass}>
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label="Search"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink transition-all hover:scale-110 hover:border-gold"
+          >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
-              className="size-6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="size-5"
             >
-              <path
-                d="M4 7.5h16v12H4v-12Zm0 0 3-4h13l-3 4M8 3.5l3 4m1-4 3 4m1-4 3 4"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.8"
-              />
+              <circle cx="11" cy="11" r="7" />
+              <path d="M16.5 16.5 21 21" />
             </svg>
-          </span>
-          <span>
-            Boda&apos;s<span className="text-amber-400">Movies</span>
-          </span>
-        </Link>
+          </button>
 
-        <nav aria-label="Main navigation">
-          <ul className="flex items-center gap-6 text-sm font-medium sm:gap-8">
-            <li>
-              <Link
-                to="/"
-                className="text-amber-400 transition-colors hover:text-amber-300"
-              >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/movies"
-                className="text-zinc-600 transition-colors hover:text-amber-600 dark:text-zinc-300 dark:hover:text-amber-400"
-              >
-                Movies
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/about"
-                className="text-zinc-600 transition-colors hover:text-amber-600 dark:text-zinc-300 dark:hover:text-amber-400"
-              >
-                About
-              </Link>
-            </li>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface transition-all hover:rotate-12 hover:border-gold"
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-lg md:hidden"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="animate-pop border-t border-line px-4 py-3 md:hidden"
+        >
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  onClick={() => setMenuOpen(false)}
+                  className={linkClass}
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </nav>
-
-        <button
-          onClick={toggleTheme}
-          type="button"
-          aria-label="Switch between dark and light theme"
-          aria-pressed={theme === "dark"}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-amber-400/40 bg-zinc-100 px-4 py-2 text-sm font-medium text-amber-800 transition-colors hover:border-amber-500/60 hover:bg-amber-50 dark:border-amber-400/30 dark:bg-zinc-900 dark:text-amber-300 dark:hover:border-amber-400/60 dark:hover:bg-zinc-800"
-        >
-          <span>{theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode"}</span>
-        </button>
-      </div>
+      )}
     </header>
   );
 };

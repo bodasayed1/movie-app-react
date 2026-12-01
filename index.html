@@ -1,9 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>movie-app-react</title>
+    <meta
+      name="description"
+      content="Golden Frame - a premium place to discover movies and TV shows."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2309090b'/><rect x='5' y='5' width='22' height='22' rx='3' fill='none' stroke='%23e9c25b' stroke-width='3'/><rect x='11' y='11' width='10' height='10' rx='1' fill='%23e9c25b'/></svg>"
+    />
+    <title>Golden Frame | Movies & TV Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem("golden-frame-theme"));
+        var theme = saved ? saved.state.theme : "dark";
+        if (theme === "dark") document.documentElement.classList.add("dark");
+      } catch (error) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

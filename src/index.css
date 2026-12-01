@@ -1,3 +1,183 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #fbf7ee;
+  --surface: #fffdf8;
+  --ink: #1d1912;
+  --muted: #6b6253;
+  --line: #e7d9b8;
+  --gold: #8a6210;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #09090b;
+  --surface: #151417;
+  --ink: #f6f1e4;
+  --muted: #a8a193;
+  --line: #2e2a20;
+  --gold: #e9c25b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  --animate-fade-up: fade-up 0.7s ease both;
+  --animate-pop: pop 0.3s ease both;
+  --animate-zoom: zoom 8s ease-out both;
+  --animate-slide-left: slide-left 120s linear infinite;
+  --animate-slide-right: slide-right 120s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes slide-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes slide-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+@layer components {
+    .select-arrow {
+    appearance: none;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+  }
+  /* Gold gradient used on the main buttons */
+  .gold-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background-image: linear-gradient(120deg, #f7df92, #d6a830, #f2d170);
+    background-size: 200% auto;
+    color: #1a1405;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+
+    &:hover {
+      background-position: right center;
+      box-shadow: 0 8px 30px rgb(214 168 48 / 40%);
+      transform: translateY(-2px);
+    }
+  }
+
+  .outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--gold) 20%, var(--surface));
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Moving shine on big golden headings */
+  .gold-text {
+    background-image: linear-gradient(90deg, #7a560b, #b58718, #7a560b);
+    background-size: 200% auto;
+    background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+  }
+
+  .dark .gold-text {
+    background-image: linear-gradient(90deg, #d6a830, #fff0b8, #d6a830);
+  }
+
+  /* Fades the posters on the home page so the text stays readable */
+  .hero-veil {
+    background-image: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--page) 90%, transparent) 20%,
+        color-mix(in srgb, var(--page) 60%, transparent) 100%
+      ),
+      linear-gradient(to bottom, transparent 60%, var(--page));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
